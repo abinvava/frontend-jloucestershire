@@ -65,6 +65,9 @@ function Chevron({ direction }: { direction: "left" | "right" }) {
   );
 }
 
+const titleText = "font-heading text-40 leading-[1.08] tracking-[-0.015em] text-balance text-white sm:text-48 lg:text-56";
+const descriptionText = "mt-3 min-h-[3em] max-w-[26rem] text-16 leading-[1.45] sm:leading-[1.55] text-pretty text-white sm:mt-5 sm:text-18";
+
 const roundButton =
   "flex size-12 cursor-pointer items-center justify-center rounded-full border border-white/40 bg-deep text-white outline-white transition-colors duration-150 ease-brand hover:border-gold hover:bg-gold hover:text-on-primary focus-visible:outline-2 focus-visible:outline-offset-2";
 
@@ -279,15 +282,16 @@ export default function HeroTable() {
       onPointerLeave={() => (paused.current = false)}
       onFocus={() => (paused.current = true)}
       onBlur={() => (paused.current = false)}
-      className="relative -mt-header h-svh min-h-[40rem] overflow-hidden bg-night text-white outline-white focus-visible:outline-2 focus-visible:-outline-offset-4 [--d:min(175vw,80svh)] [--front:270deg] sm:[--d:min(150vw,80svh)] lg:min-h-[36rem] lg:[--d:min(140svh,92vw)] lg:[--front:180deg]"
+      className="relative -mt-header flex min-h-[max(100svh,40rem)] flex-col overflow-hidden bg-night text-white outline-white focus-visible:outline-2 focus-visible:-outline-offset-4 [--d:min(175vw,80svh)] [--front:270deg] sm:[--d:min(150vw,80svh)] lg:block lg:h-svh lg:min-h-[36rem] lg:[--d:min(140svh,92vw)] lg:[--front:180deg]"
     >
       <h1 className="sr-only">NALA, royal Indian cuisine on Worcester Street, Gloucester</h1>
 
-      {/* the table: phones and tablets, centred on the bottom edge below the copy; desktop, to the right,
-          its far side off the edge */}
+      {/* the table: phones and tablets, centred on the bottom edge, or lower where the copy needs the room, so
+          it never runs under the buttons; desktop, to the right, its far side off the edge */}
+      <div className="relative order-last min-h-[17rem] flex-1 lg:static">
       <div
         data-hero-intro="table"
-        className="absolute top-[calc(100%-var(--d)/2)] left-[calc(50%-var(--d)/2)] size-(--d) lg:top-[calc(54%-var(--d)/2)] lg:left-[calc(100%-var(--d)*0.625)]"
+        className="absolute top-[max(0px,calc(100%-var(--d)/2))] left-[calc(50%-var(--d)/2)] size-(--d) lg:top-[calc(54%-var(--d)/2)] lg:left-[calc(100%-var(--d)*0.625)]"
       >
         <div
           ref={surface}
@@ -348,9 +352,10 @@ export default function HeroTable() {
           <div className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_38%_34%,rgb(255_226_180/0.16)_0%,transparent_45%),radial-gradient(circle_at_50%_50%,transparent_62%,rgb(0_0_0/0.35)_100%)] shadow-[inset_0_0_0_calc(var(--d)*0.005)_rgb(180_163_126/0.8),inset_0_0_0_calc(var(--d)*0.0065)_rgb(0_0_0/0.4)]" />
         </div>
       </div>
+      </div>
 
       {/* the copy: phones and tablets, at the top; desktop, centred on the left, clear of the table */}
-      <div className="pointer-events-none absolute inset-x-0 top-[calc(var(--spacing-header)+1.5rem)] container-fill sm:top-[calc(var(--spacing-header)+2.5rem)] lg:top-1/2 lg:-translate-y-1/2">
+      <div className="pointer-events-none relative z-10 container-fill pt-[calc(var(--spacing-header)+0.5rem)] pb-5 sm:pt-[calc(var(--spacing-header)+2.5rem)] lg:absolute lg:inset-x-0 lg:top-1/2 lg:py-0 lg:-translate-y-1/2">
         <div ref={copy} data-hero-intro="copy" className="pointer-events-auto max-w-[34rem] lg:max-w-[min(35rem,calc(100vw-var(--d)*0.625-8rem))]">
           <div className="flex items-center gap-4">
             <p className="text-14 text-white/90 tabular-nums">
@@ -368,32 +373,47 @@ export default function HeroTable() {
 
           {/* keyed on the dish, so each one's words mount fresh for their reveal; read out when someone
               turns the table, not while it turns on its own */}
-          <div key={dish.name} aria-live={auto ? "off" : "polite"} className="mt-6 sm:mt-8">
-            <h2 data-mask className="text-40 leading-[1.08] tracking-[-0.015em] text-balance text-white sm:text-48 lg:text-56">
+          <div className="mt-4 grid *:col-start-1 *:row-start-1 sm:mt-8">
+          {/* phones and tablets: every dish's words, unseen, hold the tallest one's height (with room
+              for the line masks), so the table below
+              stays put as the dishes change */}
+          {dishes.map((item) => (
+            <div key={item.name} aria-hidden className="invisible pb-5 lg:hidden">
+              <p className={titleText}>
+                {item.title[0]}
+                <em>{item.title[1]}</em>
+                {item.title[2]}
+              </p>
+              <p className={descriptionText}>{item.description}</p>
+            </div>
+          ))}
+          <div key={dish.name} aria-live={auto ? "off" : "polite"}>
+            <h2 data-mask className={titleText}>
               {dish.title[0]}
               <em>{dish.title[1]}</em>
               {dish.title[2]}
             </h2>
-            <p data-mask className="mt-4 min-h-[3.1em] max-w-[26rem] text-16 leading-[1.55] text-pretty text-white sm:mt-5 sm:text-18">
+            <p data-mask className={descriptionText}>
               {dish.description}
             </p>
           </div>
+          </div>
 
-          <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8">
+          <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-3 sm:mt-8 sm:gap-x-3">
             <Link
               href={dish.href}
-              className="group flex h-12 items-center gap-2.5 rounded-full bg-primary px-6 text-15 font-medium whitespace-nowrap text-on-primary outline-white transition-colors duration-150 ease-brand hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4"
+              className="group flex h-12 items-center gap-2 rounded-full bg-primary px-4 text-14 sm:gap-2.5 sm:px-6 sm:text-15 font-medium whitespace-nowrap text-on-primary outline-white transition-colors duration-150 ease-brand hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4"
             >
               Order this dish<span className="sr-only">: {dish.name}</span>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="size-4 transition-transform duration-150 ease-brand group-hover:translate-x-0.5">
                 <path d="M3 8h10M9 4l4 4-4 4" />
               </svg>
             </Link>
-            <BookingButton className="flex h-12 items-center rounded-full border border-white/50 px-6 text-15 font-medium whitespace-nowrap text-white outline-white transition-colors duration-150 ease-brand hover:border-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4">
+            <BookingButton className="flex h-12 items-center rounded-full border border-white/50 px-4 text-14 sm:px-6 sm:text-15 font-medium whitespace-nowrap text-white outline-white transition-colors duration-150 ease-brand hover:border-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4">
               Reserve a Table
             </BookingButton>
             {/* keyed too: its text changes with the dish, and the reveal splits it */}
-            <p key={dish.name} data-mask className="text-15 font-medium text-white/90 tabular-nums">
+            <p key={dish.name} data-mask className="order-first basis-full text-16 font-medium text-white tabular-nums sm:order-none sm:basis-auto sm:text-15">
               {currency.format(dish.price)}
             </p>
           </div>
