@@ -35,7 +35,7 @@ export default function Checkout() {
         <Link
           href="/order"
           data-reveal="rise"
-          className="group mt-6 inline-flex h-10 items-center gap-2 rounded-full border border-line bg-background/40 px-4 text-14 font-medium text-ink outline-green backdrop-blur-md transition-colors duration-150 ease-brand hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-2"
+          className="group mt-6 inline-flex h-10 items-center gap-2 rounded-full border border-line bg-background px-4 text-14 font-medium text-ink outline-green transition-colors duration-150 ease-brand hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-2"
         >
           <svg
             viewBox="0 0 16 16"

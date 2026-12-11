@@ -14,11 +14,9 @@ export default function Welcome() {
         sizes="100vw"
         className="-z-10 object-cover object-[40%_50%] motion-safe:animate-settle"
       />
-      {/* the page colour rising over the photo from the bottom, and from the left on desktop, behind the copy;
-          and falling from the top, so the photo fades in out of the section above instead of starting at a hard edge */}
-      <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-background via-background/55 to-background/15" />
-      <div aria-hidden className="absolute inset-0 -z-10 hidden bg-linear-to-r from-background/70 via-transparent to-transparent lg:block" />
-      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-64 bg-linear-to-b from-background via-background/75 to-transparent sm:h-80 lg:h-112" />
+      {/* a shade rising over the photo from the bottom, and from the left on desktop, behind the copy */}
+      <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-black/75 via-black/45 to-transparent" />
+      <div aria-hidden className="absolute inset-0 -z-10 hidden bg-linear-to-r from-black/70 to-transparent to-65% lg:block" />
 
       <div className="container-fill grid min-h-[42rem] items-end gap-12 py-section sm:min-h-[48rem] lg:min-h-[max(46rem,100svh)] lg:grid-cols-12 lg:gap-x-10">
         <div className="lg:col-span-7">
@@ -47,7 +45,7 @@ export default function Welcome() {
             sizes="30vw"
             className="object-cover"
           />
-          <figcaption className="absolute inset-x-4 bottom-4 flex items-center gap-2.5 rounded-full border border-white/40 bg-black/45 px-4 py-2.5 text-14 text-white backdrop-blur-md">
+          <figcaption className="absolute inset-x-4 bottom-4 flex items-center gap-2.5 rounded-full border border-white/40 bg-black/70 px-4 py-2.5 text-14 text-white">
             <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden className="size-3.5 shrink-0 text-green">
               <path d="M8 0c.4 3.9 2.1 6.6 8 8-5.9 1.4-7.6 4.1-8 8-.4-3.9-2.1-6.6-8-8 5.9-1.4 7.6-4.1 8-8Z" />
             </svg>

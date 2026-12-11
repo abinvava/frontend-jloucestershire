@@ -83,7 +83,7 @@ export default function SignatureDishes() {
               <div className="flex flex-1 flex-col p-5 sm:p-6">
                 <h3 className="text-32 leading-[1.05] text-ink">{dish.title}</h3>
                 <p className="mt-2.5 text-15 leading-[1.6] text-pretty text-body">{dish.description}</p>
-                <div className="mt-auto flex items-center justify-between gap-4 pt-6">
+                <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-3 pt-6 *:whitespace-nowrap">
                   <span className={chip}>
                     <Pin />
                     {dish.origin}

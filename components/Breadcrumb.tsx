@@ -4,7 +4,7 @@ import Link from "next/link";
 export default function Breadcrumb({ page }: { page: string }) {
   return (
     <nav aria-label="Breadcrumb" data-reveal="rise">
-      <ol className="inline-flex items-center gap-2 rounded-full border border-line bg-background/40 px-3.5 py-1.5 text-13 font-medium backdrop-blur-md">
+      <ol className="inline-flex items-center gap-2 rounded-full border border-line bg-background px-3.5 py-1.5 text-13 font-medium">
         <li>
           <Link href="/" className="text-body transition-colors duration-150 ease-brand hover:text-green">
             Home

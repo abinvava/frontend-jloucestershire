@@ -19,7 +19,7 @@ export default function StickyHeader({ children }: { children: ReactNode }) {
   return (
     <header
       data-scrolled={scrolled ? "" : undefined}
-      className="group sticky top-0 z-50 h-header bg-background/95 backdrop-blur-md transition-[height,margin-bottom,box-shadow,background-color] duration-300 ease-brand has-[[data-open]]:bg-background data-scrolled:mb-[calc(var(--spacing-header)_-_var(--spacing-header-compact))] data-scrolled:h-header-compact data-scrolled:shadow-[0_1px_0_var(--color-line)] motion-reduce:transition-none on-hero:bg-transparent on-hero:backdrop-blur-none"
+      className="group sticky top-0 z-50 h-header bg-background transition-[height,margin-bottom,box-shadow,background-color] duration-300 ease-brand has-[[data-open]]:bg-background data-scrolled:mb-[calc(var(--spacing-header)_-_var(--spacing-header-compact))] data-scrolled:h-header-compact data-scrolled:shadow-[0_1px_0_var(--color-line)] motion-reduce:transition-none on-hero:bg-transparent"
     >
       {children}
     </header>

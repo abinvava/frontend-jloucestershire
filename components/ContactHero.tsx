@@ -24,7 +24,7 @@ export default function ContactHero() {
       }
       intro="Book a table, plan a celebration or tell us how your evening was. However you get in touch, we’ll reply as soon as we can."
       aside={
-        <div data-reveal="stagger" className="rounded-3xl border border-line-strong bg-background/60 p-6 backdrop-blur-md sm:p-8">
+        <div data-reveal="stagger" className="rounded-3xl border border-line-strong bg-background p-6 sm:p-8">
           <address className="not-italic">
             <p className={label}>Visit Us</p>
             <p className="mt-2 font-heading text-24 leading-snug text-ink">

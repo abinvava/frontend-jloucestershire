@@ -66,10 +66,10 @@ function Chevron({ direction }: { direction: "left" | "right" }) {
 }
 
 const roundButton =
-  "flex size-12 cursor-pointer items-center justify-center rounded-full border border-white/40 bg-deep/40 text-white outline-white backdrop-blur-md transition-colors duration-150 ease-brand hover:border-white hover:bg-white hover:text-deep focus-visible:outline-2 focus-visible:outline-offset-2";
+  "flex size-12 cursor-pointer items-center justify-center rounded-full border border-white/40 bg-deep text-white outline-white transition-colors duration-150 ease-brand hover:border-gold hover:bg-gold hover:text-on-primary focus-visible:outline-2 focus-visible:outline-offset-2";
 
 /**
- * The home page banner: a round charcoal stone table on near-black linen, NALA's dishes laid around its rim.
+ * The home page banner: a round charcoal stone table on deep forest green, NALA's dishes laid around its rim.
  * Turning the table brings the next plate to the front (facing the copy on desktop, at the top on phones
  * and tablets), and the title, description and price change with it: their lines slide up out of sight
  * behind a mask, and the new ones rise into place the same way. Drag (or swipe) the table to turn it,
@@ -114,7 +114,6 @@ export default function HeroTable() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return show();
     const ctx = gsap.context(() => {
       show();
-      gsap.fromTo('[data-hero-intro="linen"]', { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.4, ease: "power2.out", clearProps: "all" });
       gsap.fromTo(
         '[data-hero-intro="table"]',
         { autoAlpha: 0, xPercent: 22, rotation: -35 },
@@ -284,14 +283,6 @@ export default function HeroTable() {
     >
       <h1 className="sr-only">NALA, royal Indian cuisine on Worcester Street, Gloucester</h1>
 
-      {/* the linen, drained to the page's near-black so only its folds show; darker still behind the copy */}
-      <div data-hero-intro="linen" aria-hidden className="absolute inset-0">
-        <Image src="/images/dark-linen-tablecloth.jpg" alt="" fill loading="eager" fetchPriority="high" sizes="100vw" className="object-cover" />
-        <div className="absolute inset-0 bg-night mix-blend-color" />
-        <div className="absolute inset-0 bg-night/70" />
-        <div className="absolute inset-0 bg-linear-to-b from-night/85 via-night/35 to-transparent lg:bg-linear-to-r lg:via-night/25" />
-      </div>
-
       {/* the table: phones and tablets, centred on the bottom edge below the copy; desktop, to the right,
           its far side off the edge */}
       <div
@@ -353,8 +344,8 @@ export default function HeroTable() {
             ))}
           </div>
           {/* light across the table from the upper left, its edge falling into shadow, and a thin brass band
-              round the rim so the dark stone stands clear of the dark linen; still while the table turns under it */}
-          <div className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_38%_34%,rgb(255_226_180/0.16)_0%,transparent_45%),radial-gradient(circle_at_50%_50%,transparent_62%,rgb(0_0_0/0.35)_100%)] shadow-[inset_0_0_0_calc(var(--d)*0.005)_rgb(176_141_87/0.55),inset_0_0_0_calc(var(--d)*0.0065)_rgb(0_0_0/0.4)]" />
+              round the rim so the dark stone stands clear of the green; still while the table turns under it */}
+          <div className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_38%_34%,rgb(255_226_180/0.16)_0%,transparent_45%),radial-gradient(circle_at_50%_50%,transparent_62%,rgb(0_0_0/0.35)_100%)] shadow-[inset_0_0_0_calc(var(--d)*0.005)_rgb(180_163_126/0.8),inset_0_0_0_calc(var(--d)*0.0065)_rgb(0_0_0/0.4)]" />
         </div>
       </div>
 
@@ -362,14 +353,14 @@ export default function HeroTable() {
       <div className="pointer-events-none absolute inset-x-0 top-[calc(var(--spacing-header)+1.5rem)] container-fill sm:top-[calc(var(--spacing-header)+2.5rem)] lg:top-1/2 lg:-translate-y-1/2">
         <div ref={copy} data-hero-intro="copy" className="pointer-events-auto max-w-[34rem] lg:max-w-[min(35rem,calc(100vw-var(--d)*0.625-8rem))]">
           <div className="flex items-center gap-4">
-            <p className="text-14 text-white/75 tabular-nums">
+            <p className="text-14 text-white/90 tabular-nums">
               Dish {active + 1} of {COUNT}
             </p>
             <div aria-hidden className="flex gap-1.5">
               {dishes.map((item, i) => (
                 <span
                   key={item.name}
-                  className={`h-0.5 w-4.5 rounded-full transition-colors duration-700 ease-brand ${i <= active ? "bg-white" : "bg-white/25"}`}
+                  className={`h-0.5 w-4.5 rounded-full transition-colors duration-700 ease-brand ${i <= active ? "bg-gold" : "bg-white/25"}`}
                 />
               ))}
             </div>
@@ -378,12 +369,12 @@ export default function HeroTable() {
           {/* keyed on the dish, so each one's words mount fresh for their reveal; read out when someone
               turns the table, not while it turns on its own */}
           <div key={dish.name} aria-live={auto ? "off" : "polite"} className="mt-6 sm:mt-8">
-            <h2 data-mask className="text-44 leading-[1.02] tracking-[-0.015em] text-balance text-white sm:text-56 lg:text-64">
+            <h2 data-mask className="text-40 leading-[1.08] tracking-[-0.015em] text-balance text-white sm:text-48 lg:text-56">
               {dish.title[0]}
               <em>{dish.title[1]}</em>
               {dish.title[2]}
             </h2>
-            <p data-mask className="mt-4 min-h-[3.1em] max-w-[26rem] text-16 leading-[1.55] text-pretty text-white/85 sm:mt-5 sm:text-18">
+            <p data-mask className="mt-4 min-h-[3.1em] max-w-[26rem] text-16 leading-[1.55] text-pretty text-white sm:mt-5 sm:text-18">
               {dish.description}
             </p>
           </div>
@@ -391,7 +382,7 @@ export default function HeroTable() {
           <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8">
             <Link
               href={dish.href}
-              className="group flex h-12 items-center gap-2.5 rounded-full bg-white px-6 text-15 font-medium whitespace-nowrap text-deep outline-white transition-colors duration-150 ease-brand hover:bg-white/85 focus-visible:outline-2 focus-visible:outline-offset-4"
+              className="group flex h-12 items-center gap-2.5 rounded-full bg-primary px-6 text-15 font-medium whitespace-nowrap text-on-primary outline-white transition-colors duration-150 ease-brand hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4"
             >
               Order this dish<span className="sr-only">: {dish.name}</span>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="size-4 transition-transform duration-150 ease-brand group-hover:translate-x-0.5">
@@ -402,7 +393,7 @@ export default function HeroTable() {
               Reserve a Table
             </BookingButton>
             {/* keyed too: its text changes with the dish, and the reveal splits it */}
-            <p key={dish.name} data-mask className="text-15 text-white/70 tabular-nums">
+            <p key={dish.name} data-mask className="text-15 font-medium text-white/90 tabular-nums">
               {currency.format(dish.price)}
             </p>
           </div>

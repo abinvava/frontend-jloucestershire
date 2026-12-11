@@ -94,7 +94,7 @@ export default function MenuNav({ items, children }: { items: Item[]; children?:
               href={`#${item.id}`}
               aria-current={active === item.id ? "true" : undefined}
               onClick={(event) => jump(event, item.id)}
-              className="flex items-center rounded-full px-4 py-2 text-14 font-medium whitespace-nowrap text-body outline-green transition-colors duration-150 ease-brand hover:bg-mint hover:text-ink focus-visible:outline-2 aria-[current]:bg-green aria-[current]:text-white lg:py-2.5 lg:aria-[current]:bg-mint lg:aria-[current]:text-green"
+              className="flex items-center rounded-full px-4 py-2 text-14 font-medium whitespace-nowrap text-body outline-green transition-colors duration-150 ease-brand hover:bg-mint hover:text-ink focus-visible:outline-2 aria-[current]:bg-gold aria-[current]:text-on-primary lg:py-2.5 lg:aria-[current]:bg-mint lg:aria-[current]:text-green"
             >
               {item.label}
             </a>

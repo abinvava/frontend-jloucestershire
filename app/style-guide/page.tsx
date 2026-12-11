@@ -7,19 +7,19 @@ export const metadata: Metadata = {
 };
 
 const brandColors = [
-  { name: "Green", token: "green", hex: "#93C3A3", role: "Labels, links, dots, focus rings", swatch: "bg-green" },
-  { name: "Green Dark", token: "green-dark", hex: "#B6D8C1", role: "Hover on green", swatch: "bg-green-dark" },
-  { name: "Deep", token: "deep", hex: "#090C0A", role: "Footer background", swatch: "bg-deep" },
-  { name: "Mint", token: "mint", hex: "#151C18", role: "Tinted sections, panels", swatch: "bg-mint" },
-  { name: "Mint Strong", token: "mint-strong", hex: "#1B231E", role: "Hover and selected fills", swatch: "bg-mint-strong" },
+  { name: "Accent", token: "green", hex: "#D4C7A4", role: "Labels, links, dots, focus rings", swatch: "bg-green" },
+  { name: "Accent hover", token: "green-dark", hex: "#F4ECDC", role: "Hover on accent", swatch: "bg-green-dark" },
+  { name: "Deep", token: "deep", hex: "#182016", role: "Footer background", swatch: "bg-deep" },
+  { name: "Mint", token: "mint", hex: "#2F3E2B", role: "Tinted sections, panels", swatch: "bg-mint" },
+  { name: "Mint Strong", token: "mint-strong", hex: "#3B4A36", role: "Hover and selected fills", swatch: "bg-mint-strong" },
 ];
 
 const supportingColors = [
-  { name: "Ink", token: "ink", hex: "#EEE9DF", role: "Headings and strong text", swatch: "bg-ink" },
-  { name: "Body", token: "body", hex: "#AAB1A8", role: "Body copy", swatch: "bg-body" },
-  { name: "Subtle", token: "subtle", hex: "#8C948B", role: "Captions, meta", swatch: "bg-subtle" },
-  { name: "Line", token: "line", hex: "Cream 12%", role: "Hairlines", swatch: "bg-line" },
-  { name: "Line Strong", token: "line-strong", hex: "Cream 30%", role: "Cards, inputs, outlined buttons", swatch: "bg-line-strong" },
+  { name: "Ink", token: "ink", hex: "#F4ECDC", role: "Headings and strong text", swatch: "bg-ink" },
+  { name: "Body", token: "body", hex: "#EBE3D2", role: "Body copy", swatch: "bg-body" },
+  { name: "Subtle", token: "subtle", hex: "#D8D0BC", role: "Captions, meta", swatch: "bg-subtle" },
+  { name: "Line", token: "line", hex: "Gold 30%", role: "Hairlines", swatch: "bg-line" },
+  { name: "Line Strong", token: "line-strong", hex: "Gold 55%", role: "Cards, inputs, outlined buttons", swatch: "bg-line-strong" },
 ];
 
 const semanticColors = [
@@ -32,7 +32,7 @@ const semanticColors = [
 ];
 
 const families = [
-  { name: "Instrument Serif", label: "Primary typeface", token: "font-heading", usage: "Headings, display, dish names", font: "font-heading" },
+  { name: "Lora", label: "Primary typeface", token: "font-heading", usage: "Headings, display, dish names", font: "font-heading" },
   { name: "Geist", label: "Secondary typeface", token: "font-sans", usage: "Body copy, UI, labels (default)", font: "font-sans" },
 ];
 
@@ -45,11 +45,11 @@ const headings = [
 ];
 
 const bodySizes = [
-  { use: "Lead", classes: "text-18 sm:text-20", px: "18 / 20 / 20px" },
-  { use: "Body", classes: "text-16", px: "16px" },
-  { use: "Label", classes: "text-14", px: "14px" },
-  { use: "Caption", classes: "text-12", px: "12px" },
-  { use: "Eyebrow", classes: "text-11 tracking-widest uppercase", px: "11px" },
+  { use: "Lead", classes: "text-18 sm:text-20", px: "19 / 20 / 20px" },
+  { use: "Body", classes: "text-16", px: "18px" },
+  { use: "Label", classes: "text-14", px: "16px" },
+  { use: "Caption", classes: "text-12", px: "14px" },
+  { use: "Eyebrow", classes: "text-11 tracking-widest uppercase", px: "13px" },
 ];
 
 const weights = [
@@ -123,7 +123,7 @@ export default function StyleGuide() {
         <p className={eyebrow}>Brand system</p>
         <h1>NALA Style Guide</h1>
         <p className="max-w-[60ch] text-18 sm:text-20">
-          Tailwind tokens for the NALA site: white and soft green, Instrument Serif headings and rounded corners
+          Tailwind tokens for the NALA site: forest green and muted gold, Lora headings and rounded corners
           throughout. All values live in the <code className={code}>@theme</code> blocks of{" "}
           <code className={code}>app/globals.css</code>.
         </p>
@@ -157,7 +157,7 @@ export default function StyleGuide() {
           ))}
         </div>
         <p className="max-w-[70ch] text-14 text-subtle">
-          Both load from Google Fonts through next/font (see app/layout.tsx). Instrument Serif has one weight, with an
+          Both load from Google Fonts through next/font (see app/layout.tsx). Lora is loaded in medium and semibold, with an
           italic for emphasis, so headings are never bolded.
         </p>
       </section>

@@ -5,10 +5,10 @@ export const alt = "NALA — Royal Indian Cuisine";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const green = "#2d6a4f";
-const mint = "#eef4ee";
+const green = "#b4a37e";
+const mint = "#475145";
 
-// Share image for every page: the NALA logo in green on a soft green card, on white.
+// Share image for every page: the NALA logo in gold on a forest green card.
 export default function OpengraphImage() {
   return new ImageResponse(
     (
@@ -18,7 +18,7 @@ export default function OpengraphImage() {
           height: "100%",
           display: "flex",
           padding: 40,
-          background: "#ffffff",
+          background: "#303d2c",
         }}
       >
         <div

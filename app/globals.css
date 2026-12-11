@@ -1,37 +1,40 @@
 @import "tailwindcss";
 
-/* NALA tokens, after the Palazzo look: near-black pages with a hint of green, warm cream type and a
-   soft green for accents, on every page. Every text colour below passes WCAG AA on night and
-   night-raised. */
+/* NALA tokens in the logo's colours: forest green grounds, muted gold accents and warm cream type.
+   Every text colour below passes WCAG AA on every ground. */
 @theme {
   /* the grounds */
-  --color-night: #0e1310; /* page */
-  --color-night-raised: #151c18; /* alternate sections and panels */
-  --color-night-card: #1b231e; /* cards, fields and chips on a panel */
-  --color-cream: #eee9df; /* headings and solid buttons */
-  --color-deep: #090c0a; /* footer background: near-black, a shade under the page */
+  --color-night: #253222; /* page */
+  --color-night-raised: #2f3e2b; /* alternate sections and panels */
+  --color-night-card: #3b4a36; /* cards, fields and chips on a panel */
+  --color-cream: #f4ecdc; /* headings and solid buttons */
+  --color-deep: #182016; /* footer background: near-black, a shade under the page */
 
-  /* greens */
-  --color-green: #93c3a3; /* accents: labels, dots, links, focus rings */
-  --color-green-dark: #b6d8c1; /* hover on green */
+  /* the logo's official colours: Deep Forest Green #475145 (the grounds are
+     deeper, clearer shades of it) and Muted Gold #b4a37e */
+  --color-gold: #b4a37e;
+
+  /* accents: tints of the logo gold, light enough for small text */
+  --color-green: #d4c7a4; /* accents: labels, dots, links, focus rings */
+  --color-green-dark: #f4ecdc; /* hover on green */
   --color-mint: var(--color-night-raised); /* tinted sections, panels, photo placeholders */
   --color-mint-strong: var(--color-night-card); /* hover and selected fills on a panel */
 
   /* neutrals */
   --color-ink: var(--color-cream); /* headings and strong text */
-  --color-body: #aab1a8; /* body copy */
-  --color-subtle: #8c948b; /* captions, meta, placeholders */
-  --color-line: rgb(238 233 223 / 0.12); /* hairlines */
-  --color-line-strong: rgb(238 233 223 / 0.3); /* card, input and secondary button borders */
+  --color-body: #ebe3d2; /* body copy */
+  --color-subtle: #d8d0bc; /* captions, meta, placeholders */
+  --color-line: rgb(180 163 126 / 0.3); /* hairlines */
+  --color-line-strong: rgb(180 163 126 / 0.55); /* card, input and secondary button borders */
 
   /* roles */
   --color-card: var(--color-night-card); /* cards, fields and chips on a panel */
-  --color-primary: var(--color-cream); /* solid buttons and selected chips */
-  --color-primary-hover: #ffffff;
-  --color-on-primary: var(--color-night); /* text on primary */
+  --color-primary: var(--color-gold); /* solid buttons and selected chips */
+  --color-primary-hover: #d4c7a4;
+  --color-on-primary: #171d15; /* text on primary */
 
   --font-sans: var(--font-geist), "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-heading: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
+  --font-heading: var(--font-lora), Georgia, "Times New Roman", serif;
 
   --tracking-tight: -0.01em; /* body */
   --tracking-wide: 0.01em;
@@ -74,7 +77,8 @@
 }
 
 @theme {
-  /* font sizes — named by px at the design widths (393 / 744 / 1440) */
+  /* font sizes — named by px at the design widths (393 / 744 / 1440); 18 and below are set one to two
+     px larger than their name, so small text stays readable on the dark green */
   --text-96: 6rem; /* display titles on the dark home page */
   --text-96--line-height: 1;
   --text-80: 5rem;
@@ -103,19 +107,19 @@
   --text-22--line-height: 1.3;
   --text-20: 1.25rem;
   --text-20--line-height: 1.35;
-  --text-18: 1.125rem;
+  --text-18: 1.1875rem;
   --text-18--line-height: 1.5;
-  --text-16: 1rem;
+  --text-16: 1.125rem;
   --text-16--line-height: 1.5;
-  --text-15: 0.9375rem;
+  --text-15: 1.0625rem;
   --text-15--line-height: 1.5;
-  --text-14: 0.875rem;
+  --text-14: 1rem;
   --text-14--line-height: 1.5;
-  --text-13: 0.8125rem; /* pill badges */
+  --text-13: 0.9375rem; /* pill badges */
   --text-13--line-height: 1.4;
-  --text-12: 0.75rem;
+  --text-12: 0.875rem;
   --text-12--line-height: 1.5;
-  --text-11: 0.6875rem;
+  --text-11: 0.8125rem;
   --text-11--line-height: 1.5;
 }
 
@@ -123,16 +127,16 @@
   /* 1rem = 16px at 393px (mobile), 744px (tablet), 1440px (desktop design). On desktop it grows with
      the screen up to 18px (at 1620px wide), then stays there, so type doesn't swell on large monitors */
   html {
-    @apply text-[4.07125vw] sm:text-[2.150538vw] lg:text-[min(1.111111vw,18px)];
-    /* Instrument Serif has a single weight; show it as drawn rather than faux-bolded */
+    @apply text-[max(4.07125vw,16px)] sm:text-[max(2.150538vw,15px)] lg:text-[clamp(15px,1.111111vw,18px)];
+    /* show the heading font as drawn rather than faux-bolded */
     font-synthesis-weight: none;
     /* a slim scrollbar in the page's colours: a soft cream thumb on the near-black page */
     scrollbar-width: thin;
-    scrollbar-color: rgb(238 233 223 / 0.28) var(--color-night);
+    scrollbar-color: rgb(180 163 126 / 0.5) var(--color-night);
   }
 
   html:hover {
-    scrollbar-color: rgb(238 233 223 / 0.45) var(--color-night);
+    scrollbar-color: rgb(180 163 126 / 0.8) var(--color-night);
   }
 
   @media (width >= 40rem) {
@@ -159,23 +163,27 @@
   h4,
   h5,
   h6 {
-    @apply font-heading font-normal tracking-[-0.01em] text-foreground;
+    @apply font-heading font-medium tracking-[-0.01em] text-foreground;
   }
 
   h1 {
-    @apply text-48 sm:text-56 lg:text-64;
+    @apply text-44 sm:text-48 lg:text-56;
   }
 
   h2 {
-    @apply text-36 sm:text-44 lg:text-48;
+    @apply text-32 sm:text-40 lg:text-44;
   }
 
   h3 {
-    @apply text-28 sm:text-32 lg:text-36;
+    @apply text-24 sm:text-28 lg:text-32;
   }
 
   h4 {
-    @apply text-24 sm:text-28;
+    @apply text-22 sm:text-24;
+  }
+
+  .font-heading {
+    font-weight: 500;
   }
 
   ::selection {

@@ -76,7 +76,7 @@ export default function OrderCategories({ items }: { items: OrderCategory[] }) {
   return (
     <nav
       aria-label="Categories"
-      className="sticky top-header-compact z-40 -mx-4 bg-background/90 backdrop-blur-md sm:-mx-10 lg:top-[calc(var(--spacing-header-compact)+2rem)] lg:col-span-3 lg:mx-0 lg:self-start lg:bg-transparent lg:backdrop-blur-none [@media(min-width:64rem)_and_(max-height:50rem)]:static"
+      className="sticky top-header-compact z-40 -mx-4 bg-background sm:-mx-10 lg:top-[calc(var(--spacing-header-compact)+2rem)] lg:col-span-3 lg:mx-0 lg:self-start lg:bg-transparent [@media(min-width:64rem)_and_(max-height:50rem)]:static"
     >
       {/* phones and tablets: the rule under the bar, drawn in with the pills */}
       <span data-reveal="rule" data-reveal-own aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-line lg:hidden" />

@@ -28,12 +28,12 @@ type LinksProps = { pathname: string | null; onNavigate: () => void };
 // current page a filled chip inside it — frosted glass over the home page's banner, a soft panel elsewhere.
 function Links({ pathname, onNavigate }: LinksProps) {
   return (
-    <ul className="flex flex-col sm:flex-row sm:items-center sm:gap-0.5 sm:rounded-full sm:border sm:border-line sm:bg-mint/80 sm:p-1 sm:backdrop-blur-md sm:on-hero:border-white/20 sm:on-hero:bg-white/10">
+    <ul className="flex flex-col sm:flex-row sm:items-center sm:gap-0.5 sm:rounded-full sm:border sm:border-line sm:bg-mint sm:p-1 sm:on-hero:border-gold/60 sm:on-hero:bg-night">
       {links.map((link) => (
         <li key={link.href} className={link.tablet === false ? "sm:max-lg:hidden" : undefined}>
           <Link
             href={link.href}
-            className="block border-b border-line py-4 font-heading text-32 whitespace-nowrap text-ink transition-colors duration-150 ease-brand hover:text-green aria-[current=page]:text-green sm:rounded-full sm:border-0 sm:px-4 sm:py-2 sm:font-sans sm:text-14 sm:font-medium sm:tracking-normal sm:text-body sm:hover:text-ink sm:aria-[current=page]:bg-card sm:aria-[current=page]:text-ink sm:aria-[current=page]:shadow-[0_1px_3px_rgb(0_0_0/0.12)] on-hero:text-white/80 on-hero:hover:text-white on-hero:aria-[current=page]:bg-white on-hero:aria-[current=page]:text-deep"
+            className="block border-b border-line py-4 font-heading text-32 whitespace-nowrap text-ink transition-colors duration-150 ease-brand hover:text-green aria-[current=page]:text-green sm:rounded-full sm:border-0 sm:px-2.5 sm:py-2 sm:font-sans sm:text-13 xl:px-4 xl:text-14 sm:font-medium sm:tracking-normal sm:text-body sm:hover:text-ink sm:aria-[current=page]:bg-card sm:aria-[current=page]:text-ink sm:aria-[current=page]:shadow-[0_1px_3px_rgb(0_0_0/0.12)] on-hero:text-white on-hero:hover:text-white on-hero:aria-[current=page]:bg-gold on-hero:aria-[current=page]:text-on-primary"
             aria-current={isActive(pathname, link.href) ? "page" : undefined}
             onClick={onNavigate}
           >
@@ -87,7 +87,7 @@ export default function Nav() {
       <div
         id="main-menu"
         data-open={open ? "" : undefined}
-        className="absolute inset-x-0 top-full hidden rounded-b-3xl border-b border-line bg-background px-4 pt-2 pb-10 shadow-[0_1.5rem_3rem_-1.5rem_rgb(0_0_0/0.5)] data-open:block sm:static sm:flex sm:items-center sm:gap-4 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none lg:gap-6"
+        className="absolute inset-x-0 top-full hidden rounded-b-3xl border-b border-line bg-background px-4 pt-2 pb-10 shadow-[0_1.5rem_3rem_-1.5rem_rgb(0_0_0/0.5)] data-open:block sm:static sm:flex sm:items-center sm:gap-2.5 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none lg:gap-6"
       >
         {/* the reveal sits outside the Suspense boundary, which hydrates after the controller first runs;
             desktop centres the pill in the header (the header's row is its positioning box) */}
@@ -101,7 +101,7 @@ export default function Nav() {
         <div data-reveal="drop" className="shrink-0 sm:flex sm:items-center sm:gap-2 lg:gap-3">
           <BookingButton
             onClick={close}
-            className="group mt-8 flex h-13 w-full shrink-0 items-center justify-center gap-2.5 rounded-full bg-primary px-6 text-15 font-medium whitespace-nowrap text-on-primary outline-green transition-colors duration-150 ease-brand hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4 sm:mt-0 sm:h-10 sm:w-auto sm:px-5 sm:text-14 on-hero:bg-white on-hero:text-deep on-hero:outline-white on-hero:hover:bg-white/85"
+            className="group mt-8 flex h-13 w-full shrink-0 items-center justify-center gap-2.5 rounded-full bg-primary px-6 text-15 font-medium whitespace-nowrap text-on-primary outline-green transition-colors duration-150 ease-brand hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4 sm:mt-0 sm:h-10 sm:w-auto sm:px-4 sm:text-13 xl:px-5 xl:text-14 on-hero:outline-white"
           >
             <span>
               Reserve<span className="sm:max-lg:hidden"> a Table</span>

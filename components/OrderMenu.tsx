@@ -166,7 +166,7 @@ export default function OrderMenu({ children }: { children?: ReactNode }) {
                   placeholder="Search dishes"
                   autoComplete="off"
                   enterKeyHint="search"
-                  className="block h-12 w-full appearance-none rounded-full border border-line-strong bg-background/50 pr-12 pl-11 text-16 text-ink backdrop-blur-md transition-colors duration-150 ease-brand placeholder:text-subtle hover:border-subtle focus:border-green focus:bg-background focus:ring-3 focus:ring-green/15 focus:outline-none lg:text-14 [&::-webkit-search-cancel-button]:hidden"
+                  className="block h-12 w-full appearance-none rounded-full border border-line-strong bg-background pr-12 pl-11 text-16 text-ink transition-colors duration-150 ease-brand placeholder:text-subtle hover:border-subtle focus:border-green focus:bg-background focus:ring-3 focus:ring-green/15 focus:outline-none lg:text-14 [&::-webkit-search-cancel-button]:hidden"
                 />
                 {query && (
                   <button
@@ -191,7 +191,7 @@ export default function OrderMenu({ children }: { children?: ReactNode }) {
                   refine();
                   setVegOnly(!vegOnly);
                 }}
-                className="group flex h-12 shrink-0 cursor-pointer items-center gap-2.5 rounded-full border border-line-strong bg-background/50 px-4 text-14 font-medium text-ink outline-green backdrop-blur-md transition-colors duration-150 ease-brand hover:border-subtle focus-visible:outline-2 focus-visible:outline-offset-2 aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-on-primary sm:px-5"
+                className="group flex h-12 shrink-0 cursor-pointer items-center gap-2.5 rounded-full border border-line-strong bg-background px-4 text-14 font-medium text-ink outline-green transition-colors duration-150 ease-brand hover:border-subtle focus-visible:outline-2 focus-visible:outline-offset-2 aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-on-primary sm:px-5"
               >
                 <span aria-hidden className="size-1.5 rounded-full bg-green group-aria-pressed:bg-on-primary" />
                 Vegetarian

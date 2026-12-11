@@ -8,11 +8,11 @@ export default function PageCover({ image, children }: { image: string; children
   return (
     <section className="relative isolate -mt-header overflow-hidden bg-background">
       <Image src={image} alt="" fill preload sizes="100vw" className="-z-10 object-cover" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-background/55" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-background via-background/40 to-background/70" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-black/45" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-black/60 to-transparent to-40%" />
 
       <div className="container-fill flex justify-center pt-[calc(var(--spacing-header)+3rem)] pb-16 sm:pt-[calc(var(--spacing-header)+4rem)] sm:pb-24">
-        <div className="w-full max-w-xl rounded-3xl border border-line-strong bg-background/75 px-6 py-10 text-center backdrop-blur-md sm:px-12 sm:py-14">
+        <div className="w-full max-w-xl rounded-3xl border border-line-strong bg-background px-6 py-10 text-center sm:px-12 sm:py-14">
           {children}
         </div>
       </div>

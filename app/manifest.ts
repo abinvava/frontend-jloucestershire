@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Royal Indian cooking, done the slow way.",
     start_url: "/",
     display: "standalone",
-    background_color: "#0e1310", // the page background (night)
-    theme_color: "#0e1310",
+    background_color: "#253222", // the page background (night)
+    theme_color: "#253222",
     icons: [
       { src: "/icon", sizes: "32x32", type: "image/png" },
       { src: "/apple-icon", sizes: "180x180", type: "image/png" },

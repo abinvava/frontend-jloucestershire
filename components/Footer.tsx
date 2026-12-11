@@ -42,7 +42,7 @@ export default function Footer() {
         <div className="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-12 lg:gap-x-10">
           <div data-reveal="rise" className="col-span-2 sm:col-span-3 lg:col-span-4">
             <Link href="/" className="inline-block text-white" aria-label="NALA home">
-              <Logo className="h-16 w-auto sm:h-20" />
+              <Logo className="text-gold h-16 w-auto sm:h-20" />
             </Link>
             <p className="mt-6 max-w-88 text-pretty text-body">
               Royal Indian cooking, done the slow way. Named for King Nala, whose cooking was so good that India still

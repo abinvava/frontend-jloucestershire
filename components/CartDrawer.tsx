@@ -144,7 +144,7 @@ export default function CartDrawer({ children }: { children: ReactNode }) {
         onClick={(e) => {
           if (pressedBackdrop.current && e.target === e.currentTarget) close();
         }}
-        className="inset-y-0 right-0 left-auto m-0 h-dvh max-h-dvh w-full max-w-full overflow-hidden bg-background p-0 text-ink translate-x-full transition-[translate,display,overlay] transition-discrete duration-300 ease-brand backdrop:bg-ink/40 backdrop:backdrop-blur-xs open:translate-x-0 starting:open:translate-x-full motion-reduce:transition-none sm:max-w-md sm:rounded-l-3xl"
+        className="inset-y-0 right-0 left-auto m-0 h-dvh max-h-dvh w-full max-w-full overflow-hidden bg-background p-0 text-ink translate-x-full transition-[translate,display,overlay] transition-discrete duration-300 ease-brand backdrop:bg-black/70 open:translate-x-0 starting:open:translate-x-full motion-reduce:transition-none sm:max-w-md sm:rounded-l-3xl"
       >
         <div className="flex h-full flex-col">
           <div className="flex shrink-0 items-start justify-between gap-4 border-b border-line px-5 pt-6 pb-5 sm:px-7 sm:pt-7">
