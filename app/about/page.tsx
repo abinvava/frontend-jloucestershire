@@ -3,7 +3,6 @@ import AboutHero from "@/components/AboutHero";
 import Hospitality from "@/components/Hospitality";
 import HowWeCook from "@/components/HowWeCook";
 import Legend from "@/components/Legend";
-import Testimonials from "@/components/Testimonials";
 
 export const metadata: Metadata = {
   title: "About",
@@ -18,7 +17,6 @@ export default function About() {
       <AboutHero />
       <Legend />
       <HowWeCook />
-      <Testimonials />
       <Hospitality />
     </main>
   );

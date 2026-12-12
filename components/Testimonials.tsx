@@ -1,6 +1,7 @@
 import TestimonialSlider, { type Testimonial } from "./TestimonialSlider";
 
-// placeholder — replace with real guest reviews (used with permission) before launch;
+// placeholder, not shown on any page: replace with real guest reviews (used with permission), then
+// add <Testimonials /> back to the home and About pages;
 // invented reviews must not go live
 const testimonials: Testimonial[] = [
   {

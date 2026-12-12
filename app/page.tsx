@@ -7,7 +7,6 @@ import Reservation from "@/components/Reservation";
 import RestaurantJsonLd from "@/components/RestaurantJsonLd";
 import SignatureDishes from "@/components/SignatureDishes";
 import Statement from "@/components/Statement";
-import Testimonials from "@/components/Testimonials";
 import Welcome from "@/components/Welcome";
 
 export const metadata: Metadata = {
@@ -27,7 +26,6 @@ export default function Home() {
       <MenuPreview />
       <Reservation />
       <Faq standalone />
-      <Testimonials />
       <Gallery />
     </main>
   );
