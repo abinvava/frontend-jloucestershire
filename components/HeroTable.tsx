@@ -11,24 +11,23 @@ import { orderPath } from "./order-data";
 
 // Each dish on the table: its menu name, set as the title with one part in italic, and NALA's own
 // photo of the plate, cropped square and graded for the dark table. The biryani and noodles are from
-// the October 2026 shoot; the rest from the Redhill shoot (the same dishes, as named on the Redhill
-// site). Description and price come from the menu.
+// the October 2026 shoot; the rest from the Redhill shoot (the same dishes; Redhill's NALA's 65 is
+// Gloucester's Chicken 65). Description and price come from the menu.
 const plates: { name: string; title: string[]; image: string; description?: string }[] = [
   {
     name: "NALA Special Thalassery Biryani",
     title: ["Thalassery ", "Biryani", ""],
     image: "nala-thalassery-biryani-in-a-clay-pot",
   },
-  { name: "Noodles", title: ["Wok-Tossed ", "Noodles", ""], image: "nala-noodles-in-a-black-bowl" },
-  { name: "Jhinga Til-Tala", title: ["Jhinga ", "Til-Tala", ""], image: "nala-plate-jhinga-til-tala" },
-  { name: "Samosa Chana Chaat", title: ["Samosa ", "Chana", " Chaat"], image: "nala-plate-samosa-chana-chaat" },
-  { name: "NALA’s 65", title: ["NALA’s ", "65", ""], image: "nala-plate-nalas-65" },
-  { name: "Devil Chicken", title: ["Devil ", "Chicken", ""], image: "nala-plate-devil-chicken" },
   {
-    name: "NALA Tandoori Chicken Burger",
-    title: ["Tandoori ", "Chicken", " Burger"],
-    image: "nala-plate-tandoori-chicken-burger",
+    name: "Noodles",
+    title: ["Wok-Tossed ", "Noodles", ""],
+    image: "nala-noodles-in-a-black-bowl",
+    description: "Noodles tossed hot in the wok with spring onion, peppers and carrot; vegetable, chicken or egg.",
   },
+  { name: "Samosa Chana Chaat", title: ["Samosa ", "Chana", " Chaat"], image: "nala-plate-samosa-chana-chaat" },
+  { name: "Chicken 65", title: ["Chicken ", "65", ""], image: "nala-plate-nalas-65" },
+  { name: "Devil Chicken", title: ["Devil ", "Chicken", ""], image: "nala-plate-devil-chicken" },
 ];
 
 // The home page's showcase uses the printed menu (menu-data) for each plate's description and

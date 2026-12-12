@@ -52,12 +52,18 @@ export default function MenuNav({ items, children }: { items: Item[]; children?:
     };
   }, [items]);
 
-  // keep the marked course in view in the sideways-scrolling bar
+  // keep the marked course in view: in the sideways-scrolling bar on phones, and in the side list on
+  // desktop when it is taller than the screen
   useEffect(() => {
+    const nav = navRef.current;
     const list = listRef.current;
     const link = list?.querySelector<HTMLElement>(`[href="#${active}"]`);
-    if (!list || !link || list.scrollWidth <= list.clientWidth) return;
-    list.scrollTo({ left: link.offsetLeft - (list.clientWidth - link.offsetWidth) / 2, behavior: "smooth" });
+    if (!nav || !list || !link) return;
+    if (list.scrollWidth > list.clientWidth) {
+      list.scrollTo({ left: link.offsetLeft - (list.clientWidth - link.offsetWidth) / 2, behavior: "smooth" });
+    } else if (nav.scrollHeight > nav.clientHeight) {
+      nav.scrollTo({ top: link.offsetTop - (nav.clientHeight - link.offsetHeight) / 2, behavior: "smooth" });
+    }
   }, [active]);
 
   const jump = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
@@ -82,11 +88,11 @@ export default function MenuNav({ items, children }: { items: Item[]; children?:
       ref={navRef}
       aria-label="Courses"
       data-stuck={stuck ? "" : undefined}
-      className="sticky top-header-compact z-40 -mx-4 bg-background shadow-[inset_0_-1px_0_var(--color-border)] before:pointer-events-none before:fixed before:inset-x-0 before:top-0 before:z-10 before:h-header-compact before:bg-background before:opacity-0 data-stuck:before:opacity-100 sm:-mx-10 lg:top-[calc(var(--spacing-header-compact)+2.5rem)] lg:col-span-3 lg:mx-0 lg:self-start lg:bg-transparent lg:shadow-none lg:before:border-b lg:before:border-border"
+      className="sticky top-header-compact z-40 -mx-4 bg-background shadow-[inset_0_-1px_0_var(--color-border)] before:pointer-events-none before:fixed before:inset-x-0 before:top-0 before:z-10 before:h-header-compact before:bg-background before:opacity-0 data-stuck:before:opacity-100 sm:-mx-10 lg:top-[calc(var(--spacing-header-compact)+2.5rem)] lg:col-span-3 lg:mx-0 lg:-ml-4 lg:max-h-[calc(100svh-var(--spacing-header-compact)-3.5rem)] lg:self-start lg:overflow-y-auto lg:overscroll-contain lg:bg-transparent lg:pl-4 lg:[scrollbar-width:none] lg:shadow-none lg:before:border-b lg:before:border-border"
     >
       <ul
         ref={listRef}
-        className="relative flex gap-1.5 overflow-x-auto scrollbar-none px-4 py-3 sm:px-10 lg:-ml-4 lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0 lg:py-0"
+        className="relative flex gap-1.5 overflow-x-auto scrollbar-none px-4 py-3 sm:px-10 lg:-ml-4 lg:flex-col lg:gap-0.5 lg:overflow-visible lg:px-0 lg:py-0"
       >
         {items.map((item) => (
           <li key={item.id} className="shrink-0">
@@ -94,7 +100,7 @@ export default function MenuNav({ items, children }: { items: Item[]; children?:
               href={`#${item.id}`}
               aria-current={active === item.id ? "true" : undefined}
               onClick={(event) => jump(event, item.id)}
-              className="flex items-center rounded-full px-4 py-2 text-14 font-medium whitespace-nowrap text-body outline-green transition-colors duration-150 ease-brand hover:bg-mint hover:text-ink focus-visible:outline-2 aria-[current]:bg-gold aria-[current]:text-on-primary lg:py-2.5 lg:aria-[current]:bg-mint lg:aria-[current]:text-green"
+              className="flex items-center rounded-full px-4 py-2 text-14 font-medium whitespace-nowrap text-body outline-green transition-colors duration-150 ease-brand hover:bg-mint hover:text-ink focus-visible:outline-2 aria-[current]:bg-gold aria-[current]:text-on-primary lg:py-1.5 lg:aria-[current]:bg-mint lg:aria-[current]:text-green"
             >
               {item.label}
             </a>
@@ -102,7 +108,7 @@ export default function MenuNav({ items, children }: { items: Item[]; children?:
         ))}
       </ul>
       {children && (
-        <div data-reveal="rise" className="mt-10 hidden lg:block">
+        <div data-reveal="rise" className="mt-8 mb-2 hidden lg:block">
           {children}
         </div>
       )}

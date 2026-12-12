@@ -21,11 +21,10 @@ const picks: Pick[] = [
     origin: "Indo-Chinese wok",
     image: "/images/nala-noodles-lifted-from-the-bowl.jpg",
     // the menu's line is only the choices
-    description: "Noodles tossed hot in the wok with spring onion, peppers and carrot; vegetable, egg or chicken.",
+    description: "Noodles tossed hot in the wok with spring onion, peppers and carrot; vegetable, chicken or egg.",
   },
   { menu: "Samosa Chana Chaat", title: "Samosa Chana Chaat", origin: "Street-style chaat", image: "/images/nala-chaat-on-a-dark-table.jpg" },
-  { menu: "Jhinga Til-Tala", title: "Jhinga Til-Tala", origin: "Sesame-crusted prawns", image: "/images/nala-crispy-prawns-with-dips.jpg" },
-  { menu: "NALA’s 65", title: "NALA’s 65", origin: "Gunpowder spiced", image: "/images/nala-mixed-starter-platter.jpg" },
+  { menu: "Chicken 65", title: "Chicken 65", origin: "Gunpowder spiced", image: "/images/nala-mixed-starter-platter.jpg" },
   { menu: "Devil Chicken", title: "Devil Chicken", origin: "Tangy and spicy", image: "/images/nala-glazed-bowl-with-herbs.jpg" },
 ];
 
@@ -62,8 +61,8 @@ export default function SignatureDishes() {
             <em>known for</em>
           </h2>
           <p data-reveal="lines" className="mt-5 max-w-[26rem] text-16 leading-[1.6] text-pretty text-body lg:mt-0">
-            From Thalassery biryani lifted from its pot at the table to sesame-crusted Jhinga Til-Tala, these are the
-            six our guests come back for, and every one is on our menu.
+            From Thalassery biryani lifted from its pot at the table to gunpowder-spiced Chicken 65, these are the
+            five our guests come back for, and every one is on our menu.
           </p>
         </div>
 

@@ -1,7 +1,7 @@
 import { currency, type Dish } from "./menu-data";
 
 const dietLabel = { veg: "Veg", vegan: "Vegan" };
-const spiceLabel = { 1: "Spiced", 2: "Hot" };
+const spiceLabel = { 1: "Spiced", 2: "Hot", 3: "Very hot" };
 
 const priceText = "shrink-0 text-16 font-medium text-ink tabular-nums";
 
@@ -74,6 +74,7 @@ export default function MenuDish({ dish, level = 3 }: { dish: Dish; level?: 3 | 
       {dish.description && (
         <p className="mt-1.5 max-w-lg text-15 leading-[1.55] text-pretty text-body">{dish.description}</p>
       )}
+      {dish.note && <p className="mt-2 text-14 font-medium text-green">{dish.note}</p>}
     </li>
   );
 }

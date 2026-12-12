@@ -9,7 +9,6 @@ import PageBanner from "@/components/PageBanner";
 import { menu } from "@/components/menu-data";
 import { details } from "@/components/restaurant-details";
 import biryani from "@/public/images/menu/sketch-biryani.png";
-import burger from "@/public/images/menu/sketch-burger.png";
 import curry from "@/public/images/menu/sketch-curry.png";
 import dessert from "@/public/images/menu/sketch-dessert.png";
 import dosa from "@/public/images/menu/sketch-dosa.png";
@@ -22,22 +21,21 @@ import tandoori from "@/public/images/menu/sketch-tandoori.png";
 
 export const metadata: Metadata = {
   title: "Menu",
-  description: "The NALA menu: Kerala curries, biryanis, dosas and tandoori, with the pub classics reimagined.",
+  description: "The NALA Gloucester menu: Kerala curries, biryanis, chaat, dosas, thalis and tandoori.",
   alternates: { canonical: "/menu" },
 };
 
 // line drawings from the printed menu, beside the courses they illustrate (drawn in gold, kept gold on the dark page)
 const sketches: Record<string, StaticImageData> = {
-  appetisers: skewers,
-  tandoori,
-  seafood,
-  chicken: curry,
-  lamb: karahi,
-  vegetarian: dosa,
+  "starters-non-veg": skewers,
+  tandoor: tandoori,
   biryanis: biryani,
-  "pub-classics": burger,
-  rice,
-  breads: naan,
+  mains: curry,
+  varuval: karahi,
+  "nala-specials": seafood,
+  "indo-chinese": rice,
+  "breads-rice": naan,
+  dosa,
   desserts: dessert,
 };
 
@@ -56,7 +54,7 @@ export default function MenuPage() {
             Our <em>menu</em>
           </>
         }
-        intro="From the Kerala coast to the clay oven: curries, biryanis, dosas and tandoori, with the pub classics reimagined along the way."
+        intro="From the Kerala coast to the clay oven: curries, biryanis, chaat, dosas and tandoori, with thalis and the NALA specials served in earthen pots."
       >
         <p data-reveal="rise" className="mt-4 text-14 text-balance text-body">
           {details.hours}
@@ -85,6 +83,10 @@ export default function MenuPage() {
           <span className="flex items-center gap-2">
             <span className="text-12 font-medium tracking-widest text-green uppercase">Veg</span>
             Vegetarian
+          </span>
+          <span className="flex items-center gap-2">
+            <span className="text-12 font-medium tracking-widest text-green uppercase">Vegan</span>
+            Vegan
           </span>
         </div>
       </PageBanner>
@@ -126,6 +128,11 @@ export default function MenuPage() {
                     >
                       {course.name}
                     </h2>
+                    {course.intro && (
+                      <p data-reveal="rise" className="mt-3 max-w-[32rem] text-16 leading-[1.5] text-pretty text-body">
+                        {course.intro}
+                      </p>
+                    )}
                   </div>
                   {/* the wrapper fades in, so the drawing keeps its own softened opacity */}
                   {sketch && (

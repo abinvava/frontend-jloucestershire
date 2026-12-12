@@ -5,11 +5,10 @@ import { Chilli } from "./MenuDish";
 import { currency, dish } from "./menu-data";
 import { details } from "./restaurant-details";
 
-// a taste of the menu: four starters and two mains, each with NALA's own photo of the plate seen from
+// a taste of the menu: three starters, a biryani and noodles, each with NALA's own photo of the plate seen from
 // above (the same round crops as the home page's table)
 const dishes = [
-  { name: "Jhinga Til-Tala", image: "nala-plate-jhinga-til-tala" },
-  { name: "NALA’s 65", image: "nala-plate-nalas-65" },
+  { name: "Chicken 65", image: "nala-plate-nalas-65" },
   { name: "Samosa Chana Chaat", image: "nala-plate-samosa-chana-chaat" },
   { name: "Devil Chicken", image: "nala-plate-devil-chicken" },
   { name: "NALA Special Thalassery Biryani", image: "nala-thalassery-biryani-in-a-clay-pot" },
@@ -18,7 +17,7 @@ const dishes = [
 
 const numerals = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
 const dietLabel = { veg: "Veg", vegan: "Vegan" };
-const spiceLabel = { 1: "Spiced", 2: "Hot" };
+const spiceLabel = { 1: "Spiced", 2: "Hot", 3: "Very hot" };
 
 // "Tonight": the hours and the ways in beside a numbered list of dishes, each on its own ruled line with
 // its plate in a small round photo.
@@ -33,8 +32,8 @@ export default function MenuPreview() {
               Tonight
             </h2>
             <p data-reveal="lines" className="mt-6 max-w-[24rem] text-16 leading-[1.6] text-pretty text-body">
-              À la carte, from the Malabar coast to the tandoor. Here is a taste; the full menu adds biryanis, dosas and
-              the pub classics, reimagined.
+              À la carte, from the Malabar coast to the tandoor. Here is a taste; the full menu adds chaat, thalis, dosas
+              and the NALA specials served in earthen pots.
             </p>
             <p data-reveal="rise" className="mt-7 flex flex-wrap items-baseline gap-x-3">
               <span className="font-heading text-44 leading-none text-ink">{details.dinner}</span>

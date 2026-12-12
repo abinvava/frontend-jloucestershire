@@ -15,9 +15,9 @@ const photos: Photo[] = [
   },
   {
     src: "/images/nala-starters-portrait.jpg",
-    alt: "NALA’s 65 with two chutneys, a burger and fries behind",
+    alt: "Chicken 65 with two chutneys, a burger and fries behind",
     title: "From the kitchen",
-    caption: "NALA’s 65, straight from the fryer",
+    caption: "Chicken 65, straight from the fryer",
     sizes: "(min-width: 1024px) 25vw, 50vw",
     className: "lg:row-span-2",
   },
