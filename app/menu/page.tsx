@@ -43,7 +43,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 export default function MenuPage() {
   return (
-    <main data-dark-hero>
+    <main className="page-lattice" data-dark-hero>
       {/* NALA’s own photo (see public/images/nala-*) */}
       <PageBanner
         image="/images/nala-table-laid-for-a-feast.jpg"

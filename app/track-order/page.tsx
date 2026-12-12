@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 // Opened from the "Track Your Order" button in the confirmation email: /track-order#<token>.
 export default function TrackOrderPage() {
   return (
-    <main data-dark-hero>
+    <main className="page-lattice" data-dark-hero>
       {/* NALA’s own photo (see public/images/nala-*) */}
       <PageCover image="/images/nala-thalassery-biryani-lid-lifted.jpg">
         <TrackOrder />

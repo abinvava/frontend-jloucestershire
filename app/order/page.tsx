@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 // rendered (data-reveal-wait, see OrderMenu). data-dark-hero: its banner runs up behind the header.
 export default function OrderPage() {
   return (
-    <main data-dark-hero data-reveal-pace="brisk" data-reveal-wait>
+    <main className="page-lattice" data-dark-hero data-reveal-pace="brisk" data-reveal-wait>
       <OrderMenu>
         <aside className="rounded-3xl border border-line-strong px-6 py-8 text-center sm:px-12 sm:py-10">
           <p data-reveal="rise" className="text-12 font-medium tracking-widest text-green uppercase">

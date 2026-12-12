@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 // stop the order summary sticking.
 export default function Checkout() {
   return (
-    <main data-dark-hero>
+    <main className="page-lattice" data-dark-hero>
       {/* NALA’s own photo (see public/images/nala-*) */}
       <PageBanner
         image="/images/nala-noodles-lifted-from-the-bowl.jpg"

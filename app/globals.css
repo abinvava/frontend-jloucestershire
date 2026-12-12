@@ -218,6 +218,33 @@
   mask-position: center top;
 }
 
+/* The lattice behind every page but the home one (whose banner has its own): a fixed layer of it under
+   the page, with the plain sections made see-through and the lighter ones thinned so it shows. Photos stay solid.
+   Unlayered, so it outranks the sections' bg-background utility. */
+main.page-lattice {
+  position: relative;
+  isolation: isolate;
+}
+main.page-lattice::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: rgb(180 163 126 / 0.09);
+  mask-image: url("/patterns/lotus-lattice.svg");
+  mask-repeat: repeat;
+  mask-size: 4.5rem auto;
+  mask-position: center top;
+}
+main.page-lattice section.bg-background {
+  background-color: transparent;
+}
+/* the lighter panel sections keep their tint, thinned so the lattice shows through */
+main.page-lattice section.bg-mint {
+  background-color: rgb(47 62 43 / 0.6);
+}
+
 /* Keeps only the edges of an element: clear inside an ellipse matched to the box, fading in toward the
    sides. --edge-from is where the fade starts and --edge-to where it is complete. */
 @utility mask-edges {

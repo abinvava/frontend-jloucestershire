@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function ReservationConfirmed() {
   return (
-    <main data-dark-hero>
+    <main className="page-lattice" data-dark-hero>
       {/* NALA’s own photo (see public/images/nala-*) */}
       <PageCover image="/images/nala-gloucestershire-biryani-and-a-cocktail-in-the-dining-room.jpg">
         <BookingConfirmation />

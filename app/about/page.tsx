@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function About() {
   return (
-    <main data-dark-hero>
+    <main className="page-lattice" data-dark-hero>
       <AboutHero />
       <Legend />
       <HowWeCook />

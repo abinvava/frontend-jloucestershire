@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function Contact() {
   return (
-    <main data-dark-hero>
+    <main className="page-lattice" data-dark-hero>
       <ContactHero />
       <Enquiry />
       <Faq />

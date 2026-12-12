@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function MessageSent() {
   return (
-    <main data-dark-hero>
+    <main className="page-lattice" data-dark-hero>
       {/* NALA’s own photo (see public/images/nala-*) */}
       <PageCover image="/images/nala-gloucestershire-dining-room-portrait.jpg">
         <MessageConfirmation />
