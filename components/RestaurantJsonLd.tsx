@@ -4,12 +4,6 @@ import { details, site } from "./restaurant-details";
 // menu and bookings, built from restaurant-details so it changes along with the footer and FAQ.
 // `<` is escaped so the JSON can't close the script tag.
 export default function RestaurantJsonLd() {
-  const hours = (time: { opens: string; closes: string }) => ({
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: site.days,
-    ...time,
-  });
-
   const data = {
     "@context": "https://schema.org",
     "@type": "Restaurant",
@@ -24,7 +18,9 @@ export default function RestaurantJsonLd() {
     servesCuisine: "Indian",
     acceptsReservations: true,
     hasMenu: new URL("/menu", site.url).toString(),
-    openingHoursSpecification: [hours(site.lunch), hours(site.dinner)],
+    openingHoursSpecification: [
+      { "@type": "OpeningHoursSpecification", dayOfWeek: site.days, opens: site.opens, closes: site.closes },
+    ],
   };
 
   return (

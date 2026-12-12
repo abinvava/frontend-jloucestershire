@@ -70,9 +70,7 @@ export default function ContactHero() {
           <div className="mt-6 border-t border-line-strong/70 pt-6">
             <p className={label}>Opening Hours</p>
             <p className="mt-2 text-16 text-ink">{details.days}</p>
-            <p className="mt-1 text-14 text-body">
-              Lunch {details.lunch} &middot; Dinner {details.dinner}
-            </p>
+            <p className="mt-1 text-14 text-body">{details.times}</p>
           </div>
         </div>
       }

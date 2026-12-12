@@ -6,8 +6,7 @@ import { AddressLine, PhoneLink } from "./site-contact";
 
 const rows = [
   { label: "Open", value: details.days },
-  { label: "Lunch", value: details.lunch },
-  { label: "Dinner", value: details.dinner },
+  { label: "Hours", value: details.times },
   // admin-managed contact details (Settings → General Settings), shown live
   { label: "Where", value: <AddressLine line={0} trimComma /> },
   { label: "Call", value: <PhoneLink className="transition-colors duration-150 ease-brand hover:text-green" /> },

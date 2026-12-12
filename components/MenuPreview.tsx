@@ -36,7 +36,7 @@ export default function MenuPreview() {
               and the NALA specials served in earthen pots.
             </p>
             <p data-reveal="rise" className="mt-7 flex flex-wrap items-baseline gap-x-3">
-              <span className="font-heading text-44 leading-none text-ink">{details.dinner}</span>
+              <span className="font-heading text-44 leading-none text-ink">{details.times}</span>
               <span className="text-14 text-subtle">{details.days}</span>
             </p>
             <div data-reveal="rise" className="mt-8 flex flex-wrap items-center gap-3">
