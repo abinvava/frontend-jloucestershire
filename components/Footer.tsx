@@ -37,8 +37,15 @@ async function Year() {
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-deep text-16 leading-normal text-body">
-      <div className="container-fill pt-16 pb-8 sm:pt-20">
+    <footer className="relative overflow-hidden border-t border-white/10 bg-deep text-16 leading-normal text-body">
+      {/* the home banner's lotus lattice, rising from the bottom edge and fading out upward */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-64 mask-[linear-gradient(to_top,black,transparent)] sm:h-72 lg:h-80"
+      >
+        <div className="absolute inset-0 bg-gold/10 pattern-lotus [--pattern-size:3.5rem] sm:[--pattern-size:4rem] lg:[--pattern-size:4.5rem]" />
+      </div>
+      <div className="relative container-fill pt-16 pb-8 sm:pt-20">
         <div className="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-12 lg:gap-x-10">
           <div data-reveal="rise" className="col-span-2 sm:col-span-3 lg:col-span-4">
             <Link href="/" className="inline-block text-white" aria-label="NALA home">

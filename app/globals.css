@@ -208,6 +208,22 @@
   @apply px-4 sm:px-10 lg:px-20;
 }
 
+/* Lotus-and-arch lattice from the NALA brand book (shared with the Redhill site), as a repeating
+   mask: the element's background colour shows through the lines and lotuses (e.g. `bg-gold/8
+   pattern-lotus`). Size one repeat with --pattern-size (width; the height follows the tile's ratio). */
+@utility pattern-lotus {
+  mask-image: url("/patterns/lotus-lattice.svg");
+  mask-repeat: repeat;
+  mask-size: var(--pattern-size, 14rem) auto;
+  mask-position: center top;
+}
+
+/* Keeps only the edges of an element: clear inside an ellipse matched to the box, fading in toward the
+   sides. --edge-from is where the fade starts and --edge-to where it is complete. */
+@utility mask-edges {
+  mask-image: radial-gradient(ellipse closest-side at 50% 50%, transparent var(--edge-from, 55%), black var(--edge-to, 100%));
+}
+
 /* Caption backdrop: black rising from the bottom edge on an eased curve, so white text stays readable
    on bright photos without a visible band. Black, not ink: ink turns cream on the dark home page. */
 @utility bg-scrim {

@@ -286,6 +286,16 @@ export default function HeroTable() {
     >
       <h1 className="sr-only">NALA, royal Indian cuisine on Worcester Street, Gloucester</h1>
 
+      {/* the brand book's lotus lattice, a fine texture, clearer toward the edges, and its caparisoned horse, large and
+          faded into the green as on the Redhill site: behind the words, rising from the bottom edge on desktop */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 mask-edges [--edge-from:25%] [--edge-to:120%]">
+        <div className="absolute inset-0 bg-gold/15 pattern-lotus [--pattern-size:3.5rem] sm:[--pattern-size:4rem] lg:[--pattern-size:4.5rem]" />
+      </div>
+      <div
+        aria-hidden
+        className="pointer-events-none absolute top-[calc(var(--spacing-header)+1rem)] -right-24 aspect-563/551 w-[24rem] bg-gold opacity-[0.11] mask-[url(/images/horse-motif.svg)] mask-contain mask-no-repeat sm:-right-16 sm:w-[30rem] lg:top-auto lg:right-auto lg:-bottom-[12%] lg:-left-[4%] lg:w-[min(46vw,46rem)]"
+      />
+
       {/* the table: phones and tablets, centred on the bottom edge, or lower where the copy needs the room, so
           it never runs under the buttons; desktop, to the right, its far side off the edge */}
       <div className="relative order-last min-h-[17rem] flex-1 lg:static">
