@@ -150,6 +150,12 @@ export default function OrderConfirmation() {
             <dt>Delivery</dt>
             <dd className="tabular-nums">{order.deliveryFee ? currency.format(order.deliveryFee) : "Free"}</dd>
           </div>
+          {!!order.discount && (
+            <div className="mt-2 flex justify-between gap-4">
+              <dt>{order.offerName || "Offer"}</dt>
+              <dd className="tabular-nums">−{currency.format(order.discount)}</dd>
+            </div>
+          )}
           <div className="mt-4 flex items-baseline justify-between gap-4 border-t border-line-strong pt-3">
             <dt className="text-12 font-medium tracking-widest text-green uppercase">Total</dt>
             <dd className="font-heading text-32 text-ink tabular-nums">{currency.format(order.total)}</dd>
