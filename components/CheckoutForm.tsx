@@ -358,6 +358,11 @@ export default function CheckoutForm() {
           aria-labelledby={`${id}-title`}
           className="mt-8 lg:col-span-7 lg:col-start-1 lg:row-start-2 lg:mt-0"
         >
+          {settings && !settings.accepting && !submitError && (
+            <p role="status" className="mb-4 rounded-2xl bg-mint px-4 py-3 text-16 text-pretty text-ink">
+              {settings.closedMessage || "We’re not taking online orders right now. Please call us to order."}
+            </p>
+          )}
           {submitError && (
             <p role="alert" className="mb-4 border-l-2 border-red-600 pl-3 text-14 text-pretty text-red-700">
               {submitError}
