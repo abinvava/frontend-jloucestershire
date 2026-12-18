@@ -6,7 +6,7 @@ import { secondaryButton } from "./Confirmation";
 import { Chilli } from "./MenuDish";
 import { currency } from "./menu-data";
 import OrderCategories from "./OrderCategories";
-import { reloadMenu, useOrderMenu, waysToPay, type OrderCourse, type OrderDishData, type OrderItem } from "./order-data";
+import { miles, reloadMenu, useOrderMenu, waysToPay, type OrderCourse, type OrderDishData, type OrderItem } from "./order-data";
 import OrderDish from "./OrderDish";
 import PageBanner from "./PageBanner";
 import { useRevealReady } from "./RevealController";
@@ -203,7 +203,7 @@ export default function OrderMenu({ children }: { children?: ReactNode }) {
         {/* the branch's delivery terms, set in the admin portal (they arrive after load: no reveal) */}
         <p className="mt-2 min-h-[1.6em] max-w-[34rem] text-16 leading-[1.6] text-pretty text-body">
           {settings &&
-            `Delivery is ${amount(settings.deliveryFee)} on orders of ${amount(settings.deliveryMinimum)} or more. ${waysToPay(settings)}`}
+            `Delivery is ${amount(settings.deliveryFee)} on orders of ${amount(settings.deliveryMinimum)} or more${settings.deliveryRadius ? `, within ${miles(settings.deliveryRadius)} of the restaurant` : ""}. ${waysToPay(settings)}`}
         </p>
         <p data-reveal="rise" className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-12 text-body">
           <span className="flex items-center gap-2">
