@@ -39,6 +39,19 @@ const photos: Record<string, string[]> = {
   breads: ["nala-table-laid-for-dinner-wide"],
   desserts: ["nala-table-laid-for-dinner-wide"],
   "hot-drinks": ["nala-gloucestershire-dining-room-portrait"],
+  // the printed menu's other courses (menu-data.ts), by id
+  "starters-veg": ["nala-fritters-with-red-chutney-and-mint-dip", "nala-chaat-on-a-dark-table"],
+  "starters-non-veg": ["nala-mixed-starter-platter", "nala-glazed-bowl-with-herbs"],
+  chaat: ["nala-street-style-chaat-with-pomegranate", "nala-chaat-on-a-dark-table"],
+  tandoor: ["nala-grilled-sharing-bowl", "nala-starters-portrait"],
+  mains: ["nala-table-of-shared-plates", "nala-plates-on-a-dark-table"],
+  varuval: ["nala-plates-on-a-dark-table", "nala-table-of-shared-plates"],
+  "nala-specials": ["nala-thalassery-biryani-in-a-clay-pot", "nala-table-laid-for-a-feast"],
+  sides: ["nala-table-of-shared-plates"],
+  "breads-rice": ["nala-table-laid-for-dinner-wide"],
+  thali: ["nala-table-laid-for-a-feast"],
+  "open-naan-kebabs": ["nala-grilled-sharing-bowl"],
+  dosa: ["nala-table-set-with-water-and-chaat"],
 };
 
 const slug = (text: string) =>
@@ -54,7 +67,7 @@ const slug = (text: string) =>
 const printed = new Map(printedMenu.map((course) => [course.name.toLowerCase(), course]));
 const poolKey = (category: string) => {
   const match = printed.get(category.toLowerCase());
-  if (match) return match.id;
+  if (match && photos[match.id]) return match.id;
   const name = slug(category);
   return Object.keys(photos).find((key) => key.split("-").every((word) => name.includes(word))) ?? "appetisers";
 };
