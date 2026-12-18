@@ -149,7 +149,7 @@ export default function TrackOrder() {
           </div>
         </dl>
         <p className="mt-4 border-t border-line pt-4 text-14 text-pretty text-body">
-          Pay by card or cash when your order arrives.
+          {order.payment_status === "paid" ? "Paid, thank you." : "Pay by cash when your order arrives."}
         </p>
       </section>
 
