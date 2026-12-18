@@ -96,7 +96,7 @@ export function OrderStatusSteps({
   }
   if (status === "rejected" || status === "cancelled") {
     return (
-      <p role="status" className="rounded-2xl border-l-4 border-red-600 bg-card px-4 py-3 text-left text-16 text-pretty text-ink">
+      <p role="status" className="rounded-2xl border-l-4 border-red-300 bg-card px-4 py-3 text-left text-16 text-pretty text-ink">
         Sorry, the restaurant {status === "rejected" ? "couldn’t accept" : "has cancelled"} this order
         {reason ? `: ${reason}` : "."} {paidOnline ? "Your card payment is refunded in full." : "Nothing has been charged."} Please call us if you have any
         questions.

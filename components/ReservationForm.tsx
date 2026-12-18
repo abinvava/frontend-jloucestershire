@@ -701,7 +701,7 @@ export default function ReservationForm({
           </button>
         </div>
       </div>
-      <p role="alert" className={formError ? "mt-4 border-l-2 border-red-600 pl-3 text-14 text-pretty text-red-700" : "sr-only"}>
+      <p role="alert" className={formError ? "mt-4 border-l-2 border-red-300 pl-3 text-14 text-pretty text-red-300" : "sr-only"}>
         {formError}
       </p>
       {/* the privacy notice where the details are collected; new tab, so a booking in progress isn't lost */}

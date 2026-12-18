@@ -393,7 +393,7 @@ export default function CheckoutForm() {
             </p>
           )}
           {submitError && (
-            <p role="alert" className="mb-4 border-l-2 border-red-600 pl-3 text-14 text-pretty text-red-700">
+            <p role="alert" className="mb-4 border-l-2 border-red-300 pl-3 text-14 text-pretty text-red-300">
               {submitError}
             </p>
           )}
